@@ -1,0 +1,17 @@
+services:
+  love-calculator:
+    build: .
+    container_name: love-calculator-app
+    ports:
+      - "5000:5000"
+    volumes:
+      - love_data:/app/data
+    networks:
+      - love_net
+
+volumes:
+  love_data:
+
+networks:
+  love_net:
+    driver: bridge
